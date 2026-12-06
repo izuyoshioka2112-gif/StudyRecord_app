@@ -42,7 +42,7 @@ public class ReviewController {
 
 	@PostMapping("/record/post/review")
 	public String addReview(@RequestParam Integer recordId, @RequestParam LocalDate studyDate,
-			@RequestParam List<Integer> labelId, @RequestParam String reviewMemo, Model model,
+			@RequestParam(required = false) List<Integer> labelId, @RequestParam String reviewMemo, Model model,
 			Authentication authentication) {
 		Integer loginId = menuService.getLoginId(authentication);
 		reviewService.addReview(loginId, studyDate, labelId, reviewMemo);

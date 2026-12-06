@@ -28,6 +28,9 @@ public class ReviewService {
 	}
 
 	private void setLabels(Integer reviewId, List<Integer> labelId) {
+		if (labelId == null) {
+			labelId = List.of();
+		}
 		for (Integer study_id : labelId) {
 			ReviewLabelId id = new ReviewLabelId();
 			id.setReviewId(reviewId);

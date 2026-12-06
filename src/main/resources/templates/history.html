@@ -14,21 +14,21 @@
 <body>
     <a th:href="@{/menu}">▶︎ ホームにもどる</a>
 
-    <div th:if="${reviewList.isEmpty()}">
+    <div th:if="${studyList.isEmpty()}">
         <p th:text="${errorMsg}"></p>
     </div>
     <h3>履歴</h3>
-    <div class="study-card" th:each="review : ${reviewList}">
+    <div class="study-card" th:each="study : ${studyList}">
         <label>日付</label>
-        <p th:text="${review.date}"></p>
+        <p th:text="${study.date}"></p>
 
         <label>ラベル</label>
-        <div th:each="label : ${labelMap[review.id]}">
+        <div th:each="label : ${labelMap[study.id]}">
             <span th:text="${label.labelName}"></span>
         </div>
 
         <label>メモ</label>
-        <p th:text="${review.memo}"></p>
+        <p th:text="${study.memo}"></p>
     </div>
 </body>
 

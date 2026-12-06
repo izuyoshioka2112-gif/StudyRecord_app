@@ -14,10 +14,17 @@
             <p th:text="${study.date}"></p>
             <label>勉強ラベル</label>
             <!-- formで受け取るようにする -->
-            <div th:each="label : ${labelMap[study.id]}">
+            <div th:if="${!#lists.isEmpty(labelMap[study.id])}">
+                <div th:each="label : ${labelMap[study.id]}">
 
-                <input type="checkbox" name="labelId" th:value="${label.id}">
-                <span th:text="${label.labelName}"></span>
+                    <input type="checkbox" name="labelId" th:value="${label.id}">
+                    <span th:text="${label.labelName}"></span>
+                </div>
+            </div>
+
+            <!-- ラベルがない場合 -->
+            <div th:if="${#lists.isEmpty(labelMap[study.id])}">
+                何もやってない💢
             </div>
 
             <div class="memoStudy">

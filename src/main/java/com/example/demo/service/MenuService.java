@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,6 +54,8 @@ public class MenuService {
 
 		model.addAttribute("studyList", studyList);
 		model.addAttribute("labelMap", labelMap);
+
+		model.addAttribute("tomorrow", LocalDate.now().plusDays(1));
 
 	}
 }

@@ -21,15 +21,18 @@ public class HistoryService {
 	public void setMenuData(Model model, Integer loginId) {
 
 //		振り返り一覧
-		List<StudyReviewEntity> reviewList = reviewService.getReviews(loginId);
+		List<StudyReviewEntity> studyList = reviewService.getReviews(loginId);
 
 		Map<Integer, List<StudyLabelEntity>> labelMap = new HashMap<>();
-		for (StudyReviewEntity review : reviewList) {
-			List<StudyLabelEntity> labels = reviewService.getLabels(review.getId());
-			labelMap.put(review.getId(), labels);
+		for (StudyReviewEntity study : studyList) {
+			List<StudyLabelEntity> labels = reviewService.getLabels(study.getId());
+			if (labels == null) {
+				labels = List.of();
+			}
+			labelMap.put(study.getId(), labels);
 		}
 
-		model.addAttribute("reviewList", reviewList);
+		model.addAttribute("studyList", studyList);
 		model.addAttribute("labelMap", labelMap);
 
 	}

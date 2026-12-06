@@ -30,6 +30,7 @@ public class MenuController {
 		menuService.setMenuData(model, loginId);
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", false);
+
 		model.addAttribute("tomorrow", LocalDate.now().plusDays(1));
 
 		return UrlConst.MENU;
@@ -63,9 +64,6 @@ public class MenuController {
 		model.addAttribute("selectLabeList", selectLabeList);
 		model.addAttribute("reviewMode", false);
 		model.addAttribute("editMode", true);
-
-		LocalDate tomorrow = LocalDate.now().plusDays(1);
-		model.addAttribute("tomorrow", tomorrow);
 
 		return UrlConst.MENU;
 	}
