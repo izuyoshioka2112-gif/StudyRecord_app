@@ -30,6 +30,7 @@ public class ReviewService {
 	private void setLabels(Integer reviewId, List<Integer> labelId) {
 		if (labelId == null) {
 			labelId = List.of();
+//			これを書かないと、まず空っぽの箱すら出来上がらない
 		}
 		for (Integer study_id : labelId) {
 			ReviewLabelId id = new ReviewLabelId();

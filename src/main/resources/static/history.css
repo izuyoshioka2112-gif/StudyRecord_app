@@ -1,0 +1,47 @@
+.label-record {
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.label-record h2 {
+    font-size: 24px;
+    margin-bottom: 35px;
+}
+
+.label-item {
+    margin-bottom: 35px;
+}
+
+.label-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.label-info span:last-child {
+    font-size: 32px;
+}
+
+.progress {
+    width: 100%;
+    height: 15px;
+    background-color: #f0f1f3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #19a45b;
+    border-radius: 20px;
+}
+
+.label-note {
+    color: #888;
+    font-size: 16px;
+    margin-bottom: 0;
+}
