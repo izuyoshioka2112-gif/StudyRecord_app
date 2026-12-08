@@ -91,7 +91,7 @@
             <input type="hidden" name="recordId" th:value="${study.id}">
             <button type="submit">削除</button>
         </form>
-        <form th:action="@{/record/get/review}">
+        <form th:action="@{/record/get/review}" method="get">
             <input type="hidden" name="recordId" th:value="${study.id}">
             <button type="submit" th:if="${study.date.isBefore(tomorrow)}">振り返る</button>
         </form>

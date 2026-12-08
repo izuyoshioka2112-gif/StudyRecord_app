@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{/history.css}">
 
     <!-- study1は一時的な形作りにすぎない -->
@@ -14,22 +16,50 @@
 <body>
     <a th:href="@{/menu}">▶︎ ホームにもどる</a>
 
-    <div th:if="${reviewList.isEmpty()}">
+    <div th:if="${studyList.isEmpty()}">
         <p th:text="${errorMsg}"></p>
     </div>
     <h3>履歴</h3>
-    <div class="study-card" th:each="review : ${reviewList}">
+    <div class="study-card" th:each="study : ${studyList}">
         <label>日付</label>
-        <p th:text="${review.date}"></p>
+        <p th:text="${study.date}"></p>
 
         <label>ラベル</label>
-        <div th:each="label : ${labelMap[review.id]}">
+        <div th:each="label : ${labelMap[study.id]}">
             <span th:text="${label.labelName}"></span>
         </div>
 
         <label>メモ</label>
-        <p th:text="${review.memo}"></p>
+        <p th:text="${study.memo}"></p>
     </div>
+
+
+    <div class="label-record">
+        <h2>過去30日間のラベル記録</h2>
+
+        <div class="label-item" th:each="entry : ${labelCount}">
+
+            <!-- ラベル名と日数 -->
+            <div class="label-info">
+                <span th:text="${entry.key}"></span>
+                <span th:text="${entry.value} + '日'"></span>
+            </div>
+
+            <!-- プログレスバー -->
+            <div class="progress">
+                <div class="progress-bar" th:style="|width: ${entry.value * 100 / 30}%|">
+                </div>
+            </div>
+
+        </div>
+
+        <p class="label-note">
+            表示例。30日間のうち、そのラベルが記録された日数。
+        </p>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
