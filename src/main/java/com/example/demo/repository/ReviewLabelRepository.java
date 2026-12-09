@@ -8,7 +8,9 @@ import com.example.demo.entity.ReviewLabelId;
 import com.example.demo.entity.ReviewLavelEntity;
 
 public interface ReviewLabelRepository extends JpaRepository<ReviewLavelEntity, ReviewLabelId> {
+	// labelが削除されたら記録したものもばいばい
+	void deleteById_StudyId(Integer studyId);
 
-//	登録した一覧取得
+	//	登録した一覧取得
 	List<ReviewLavelEntity> findById_ReviewId(Integer reviewId);
 }
