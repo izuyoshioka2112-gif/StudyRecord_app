@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{/history.css}">
+    <script th:src="@{/menu.js}"></script>
 
     <!-- study1は一時的な形作りにすぎない -->
     <link rel="stylesheet" th:href="@{/study1.css}">
@@ -14,25 +15,19 @@
 </head>
 
 <body>
+    <!-- 背景を暗くする -->
+    <div th:class="${searchMode} ? 'overlay' : 'overlay hidden'"></div>
+
+    <!-- 検索結果カード -->
+    <div th:if="${searchMode}" class="search-card">
+        <div th:replace="~{search :: search}"></div>
+    </div>
+
     <a th:href="@{/menu}">▶︎ ホームにもどる</a>
 
-    <div th:if="${studyList.isEmpty()}">
+    <div th:if="${searchMode ? #lists.isEmpty(searchList) : #lists.isEmpty(studyList)}">
         <p th:text="${errorMsg}"></p>
     </div>
-    <h3>履歴</h3>
-    <div class="study-card" th:each="study : ${studyList}">
-        <label>日付</label>
-        <p th:text="${study.date}"></p>
-
-        <label>ラベル</label>
-        <div th:each="label : ${labelMap[study.id]}">
-            <span th:text="${label.labelName}"></span>
-        </div>
-
-        <label>メモ</label>
-        <p th:text="${study.memo}"></p>
-    </div>
-
 
     <div class="label-record">
         <h2>過去30日間のラベル記録</h2>
@@ -58,6 +53,51 @@
         </p>
     </div>
 
+
+    <h3>履歴</h3>
+    <div class="study-card" th:each="study : ${studyList}">
+        <label>日付</label>
+        <p th:text="${study.date}"></p>
+
+        <label>ラベル</label>
+        <div th:each="label : ${labelMap[study.id]}">
+            <span th:text="${label.labelName}"></span>
+        </div>
+
+        <label>メモ</label>
+        <p th:text="${study.memo}"></p>
+    </div>
+
+    <div th:if="${labelListAll == null or #lists.isEmpty(labelListAll)}">
+        <!-- lists.isEmptyリストが空かどうか -->
+        <div th:text="${errorMsg}"></div>
+    </div>
+    <div th:unless="${labelListAll == null or #lists.isEmpty(labelListAll)}">
+        <div class="labelSearch">
+            <h3>検索ラベル</h3>
+
+            <div th:unless="${labelListAll == null or #lists.isEmpty(labelListAll)}">
+                <div class="deleteLabel">
+                    <form th:each="label : ${labelListAll}" th:action="@{/label/search}" method="post">
+
+                        <input type="hidden" name="labelId" th:value="${label.id}">
+
+                        <button type="submit" th:text="${label.labelName}" th:class="${selectedLabelId != null and selectedLabelId == label.id}
+                                        ? 'label-button selected'
+                                        : 'label-button'">
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form th:action="@{/memo/search}" method="post">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="メモ検索">
+
+        <button type="submit">検索</button>
+    </form>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

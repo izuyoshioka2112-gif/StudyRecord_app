@@ -25,7 +25,7 @@ public class ReviewController {
 	private final MenuService menuService;
 	private final ReviewService reviewService;
 
-//	振り返り
+	//	振り返り
 	@GetMapping("/record/get/review")
 	public String getReview(@RequestParam Integer recordId, Model model, Authentication authentication) {
 
@@ -45,6 +45,7 @@ public class ReviewController {
 			@RequestParam(required = false) List<Integer> labelId, @RequestParam String reviewMemo, Model model,
 			Authentication authentication) {
 		Integer loginId = menuService.getLoginId(authentication);
+		System.out.println("受け取ったメモ：" + reviewMemo);
 		reviewService.addReview(loginId, studyDate, labelId, reviewMemo);
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", false);
