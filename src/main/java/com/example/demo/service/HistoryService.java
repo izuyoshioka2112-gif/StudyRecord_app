@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -80,6 +81,56 @@ public class HistoryService {
 		labelDateMap.forEach((name, dates) -> labelCount.put(name, dates.size()));
 
 		return labelCount;
+	}
+
+	//	指定した一件を返す
+	public StudyReviewEntity getReview(Integer reviewId) {
+		return studyReviewRepository.findById(reviewId).orElseThrow();
+	}
+
+	public void labelSearch(Model model, Integer studyId) {
+		// ラベルIDから紐づいているReviewLabel（中間テーブル）を取得
+		List<ReviewLavelEntity> reviewLabels = reviewLabelRepository.findById_StudyId(studyId);
+
+		//		reviewIdを格納
+		List<Integer> reviewIds = new ArrayList<>();
+		for (ReviewLavelEntity reviewLabel : reviewLabels) {
+			reviewIds.add(reviewLabel.getId().getReviewId());
+		}
+
+		List<StudyReviewEntity> reviewList = new ArrayList<>();
+		for (Integer reviewId : reviewIds) {
+			reviewList.add(getReview(reviewId));
+		}
+		// 各振り返りに紐づくラベルをすべて取得
+		Map<Integer, List<StudyLabelEntity>> labelMap = new HashMap<>();
+
+		for (StudyReviewEntity review : reviewList) {
+			List<StudyLabelEntity> labels = reviewService.getLabels(review.getId());
+
+			if (labels == null) {
+				labels = List.of();
+			}
+
+			labelMap.put(review.getId(), labels);
+		}
+		model.addAttribute("searchList", reviewList);
+		model.addAttribute("searchLabelMap", labelMap);
+	}
+
+	public void memoSearch(Model model, Integer loginId, String keyword) {
+
+		//		文字が含まれてるIDを取得
+		List<StudyReviewEntity> reviewList = studyReviewRepository.findByLoginIdAndMemoContaining(loginId, keyword);
+
+		Map<Integer, List<StudyLabelEntity>> labelMap = new HashMap<>();
+		for (StudyReviewEntity review : reviewList) {
+			List<StudyLabelEntity> labels = reviewService.getLabels(review.getId());
+
+			labelMap.put(review.getId(), labels);
+		}
+		model.addAttribute("searchList", reviewList);
+		model.addAttribute("searchLabelMap", labelMap);
 	}
 
 }

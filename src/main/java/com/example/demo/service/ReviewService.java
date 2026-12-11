@@ -30,7 +30,7 @@ public class ReviewService {
 	private void setLabels(Integer reviewId, List<Integer> labelId) {
 		if (labelId == null) {
 			labelId = List.of();
-//			これを書かないと、まず空っぽの箱すら出来上がらない
+			//			これを書かないと、まず空っぽの箱すら出来上がらない
 		}
 		for (Integer study_id : labelId) {
 			ReviewLabelId id = new ReviewLabelId();
@@ -42,10 +42,10 @@ public class ReviewService {
 		}
 	}
 
-//	振り返り追加
-	public void addReview(Integer loginId, LocalDate date, List<Integer> labelId, String memo) {
+	//	振り返り追加
+	public void addReview(Integer loginId, LocalDate date, List<Integer> labelId, String reviewMemo) {
 		StudyReviewEntity entity = new StudyReviewEntity();
-		setDate(entity, loginId, date, memo);
+		setDate(entity, loginId, date, reviewMemo);
 
 		Integer reviewId = entity.getId();
 		setLabels(reviewId, labelId);
@@ -57,13 +57,13 @@ public class ReviewService {
 	}
 
 	public List<StudyLabelEntity> getLabels(Integer reviewId) {
-//		中間テーブルからIdを２つ丸々持ってくる
+		//		中間テーブルからIdを２つ丸々持ってくる
 		List<ReviewLavelEntity> reviewLabels = reviewLabelRepository.findById_ReviewId(reviewId);
 
-//		ラベルIDだけ取り出す
+		//		ラベルIDだけ取り出す
 		List<Integer> labelIds = reviewLabels.stream().map(entity -> entity.getId().getStudyId()).toList();
 
-//		ラベル自体を返す
+		//		ラベル自体を返す
 		return studyLabelRepository.findByIdIn(labelIds);
 	}
 }

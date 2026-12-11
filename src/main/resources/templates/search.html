@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div th:fragment="search">
+        <div class="review-record">
+
+            <h2>検索結果</h2>
+
+            <!-- リセット -->
+            <a th:href="@{/history}">
+                <button type="button">戻る</button>
+            </a>
+
+            <!-- 検索結果一覧 -->
+            <div class="review-list">
+
+                <div th:if="${searchList == null or #lists.isEmpty(searchList)}">
+                    <h3>該当なし</h3>
+                </div>
+
+                <div class="review-item" th:each="study : ${searchList}">
+
+                    <div class="review-info">
+                        <span th:text="${study.date}"></span>
+                    </div>
+
+                    <ul class="review-labels">
+                        <li th:each="label : ${searchLabelMap[study.id]}" th:text="${label.labelName}">
+                        </li>
+                    </ul>
+
+                    <p class="review-note" th:text="${study.memo}"></p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

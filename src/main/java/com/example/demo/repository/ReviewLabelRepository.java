@@ -13,4 +13,6 @@ public interface ReviewLabelRepository extends JpaRepository<ReviewLavelEntity, 
 
 	//	登録した一覧取得
 	List<ReviewLavelEntity> findById_ReviewId(Integer reviewId);
+
+	List<ReviewLavelEntity> findById_StudyId(Integer studyId);
 }

@@ -1,47 +1,136 @@
-.label-record {
+/* =========================
+   検索結果
+========================= */
+
+.review-record {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(85vh - 50px);
     padding: 25px;
     border: 1px solid #ddd;
     border-radius: 20px;
+    overflow: hidden;
 }
 
-.label-record h2 {
+.review-record h2 {
+    flex-shrink: 0;
     font-size: 24px;
-    margin-bottom: 35px;
+    margin-bottom: 20px;
 }
 
-.label-item {
-    margin-bottom: 35px;
+.review-item {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    margin-bottom: 20px;
 }
 
-.label-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.review-info {
     font-size: 22px;
     font-weight: bold;
     margin-bottom: 15px;
 }
 
-.label-info span:last-child {
-    font-size: 32px;
+.review-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 20px;
+    margin-bottom: 15px;
 }
 
-.progress {
-    width: 100%;
-    height: 15px;
-    background-color: #f0f1f3;
+.review-labels li {
+    font-size: 16px;
+}
+
+.review-note {
+    color: #888;
+    font-size: 16px;
+    margin-bottom: 0;
+    white-space: pre-wrap;
+}
+
+/* 検索結果一覧のスクロール */
+.review-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* =========================
+   ラベルボタン
+========================= */
+
+.label-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.label-button {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.label-button.selected {
+    background-color: #19a45b;
+    color: white;
+    border-color: #19a45b;
+}
+
+/* =========================
+   オーバーレイ
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================
+   検索カード全体
+========================= */
+
+.search-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 80%;
+    max-width: 800px;
+    max-height: 85vh;
+
+    z-index: 11;
+    background: white;
+    padding: 25px;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.progress-bar {
-    height: 100%;
-    background-color: #19a45b;
-    border-radius: 20px;
+/* =========================
+   スクロールバー
+========================= */
+
+.review-list::-webkit-scrollbar {
+    width: 8px;
 }
 
-.label-note {
-    color: #888;
-    font-size: 16px;
-    margin-bottom: 0;
+.review-list::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+}
+
+.review-list::-webkit-scrollbar-track {
+    background-color: #f5f5f5;
 }
