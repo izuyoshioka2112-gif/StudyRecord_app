@@ -1,0 +1,85 @@
+/* 全体 */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: #f7f8fa;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* エラー画面 */
+.error-container {
+    width: 90%;
+    max-width: 520px;
+    padding: 55px 35px;
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+/* 404 */
+.error-container h1 {
+    margin: 0;
+    font-size: 100px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #64748b;
+}
+
+/* タイトル */
+.error-container h2 {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-size: 25px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 説明文 */
+.error-container p {
+    margin: 10px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777;
+}
+
+/* ホームに戻るボタン */
+.error-container a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 35px;
+    border-radius: 10px;
+    background-color: #64748b;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+/* ボタンのホバー */
+.error-container a:hover {
+    background-color: #475569;
+    transform: translateY(-2px);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+    .error-container {
+        padding: 40px 20px;
+    }
+
+    .error-container h1 {
+        font-size: 75px;
+    }
+
+    .error-container h2 {
+        font-size: 21px;
+    }
+}
