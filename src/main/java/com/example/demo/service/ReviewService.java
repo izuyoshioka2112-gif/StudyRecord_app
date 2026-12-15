@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.entity.ReviewLabelId;
 import com.example.demo.entity.ReviewLavelEntity;
@@ -59,11 +60,33 @@ public class ReviewService {
 	public List<StudyLabelEntity> getLabels(Integer reviewId) {
 		//		中間テーブルからIdを２つ丸々持ってくる
 		List<ReviewLavelEntity> reviewLabels = reviewLabelRepository.findById_ReviewId(reviewId);
-
 		//		ラベルIDだけ取り出す
 		List<Integer> labelIds = reviewLabels.stream().map(entity -> entity.getId().getStudyId()).toList();
-
 		//		ラベル自体を返す
 		return studyLabelRepository.findByIdIn(labelIds);
 	}
+
+	@Transactional
+	public void deleteReview(Integer reviewId) {
+		reviewLabelRepository.deleteById_ReviewId(reviewId);
+		studyReviewRepository.deleteById(reviewId);
+	}
+
+	@Transactional
+	public void deleteOldReviews(LocalDate limitDate) {
+
+		//		設定したDateより前のデータを取得する
+		List<StudyReviewEntity> oldReviews = studyReviewRepository.findByDateBefore(limitDate);
+		if (!oldReviews.isEmpty()) {
+			//		これでIdだけ取り出す
+			List<Integer> reviewIds = oldReviews.stream()
+					.map(StudyReviewEntity::getId)
+					.toList();
+
+			for (Integer reviewId : reviewIds) {
+				deleteReview(reviewId);
+			}
+		}
+	}
+
 }

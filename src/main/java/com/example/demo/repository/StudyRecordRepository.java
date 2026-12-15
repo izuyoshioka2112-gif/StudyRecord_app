@@ -1,5 +1,6 @@
 package com.example.demo.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,4 +11,6 @@ public interface StudyRecordRepository extends JpaRepository<Study_recordEntity,
 
 	List<Study_recordEntity> findByLoginIdOrderByDateAsc(Integer loginId);
 	// リストとしてコントローラーから取り出す用
+
+	List<Study_recordEntity> findByDateBefore(LocalDate limitDate);
 }

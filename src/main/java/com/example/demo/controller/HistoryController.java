@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.demo.constant.MsgConstant;
 import com.example.demo.constant.UrlConst;
 import com.example.demo.entity.StudyLabelEntity;
+import com.example.demo.service.DataCleanupService;
 import com.example.demo.service.HistoryService;
 import com.example.demo.service.MenuService;
 import com.example.demo.service.StudyLabelService;
@@ -29,6 +30,7 @@ public class HistoryController {
 	private final MenuService menuService;
 	private final MessageSource messageSource;
 	private final StudyLabelService service;
+	private final DataCleanupService dataCleanupService;
 
 	@GetMapping(UrlConst.HISTORY)
 	public String view(Model model, Authentication authentication) {
@@ -40,10 +42,12 @@ public class HistoryController {
 		String message = AppUtil.getMessage(messageSource, MsgConstant.DATA_LABEL_ERROR);
 		model.addAttribute("errorMsg", message);
 
-		Map<String, Integer> labelCount = historyService.getLabelCount(loginId);
+		Map<Integer, Map<String, Integer>> labelCount = historyService.getLabelCount(loginId);
 		model.addAttribute("labelCount", labelCount);
 
 		model.addAttribute("searchMode", false);
+
+		dataCleanupService.oldDataReview();
 
 		return UrlConst.HISTORY;
 	}
@@ -58,7 +62,7 @@ public class HistoryController {
 		String message = AppUtil.getMessage(messageSource, MsgConstant.DATA_LABEL_ERROR);
 		model.addAttribute("errorMsg", message);
 
-		Map<String, Integer> labelCount = historyService.getLabelCount(loginId);
+		Map<Integer, Map<String, Integer>> labelCount = historyService.getLabelCount(loginId);
 		model.addAttribute("labelCount", labelCount);
 
 		model.addAttribute("selectedLabelId", labelId);
@@ -76,7 +80,7 @@ public class HistoryController {
 		model.addAttribute("labelListAll", labelListAll);
 		String message = AppUtil.getMessage(messageSource, MsgConstant.DATA_LABEL_ERROR);
 		model.addAttribute("errorMsg", message);
-		Map<String, Integer> labelCount = historyService.getLabelCount(loginId);
+		Map<Integer, Map<String, Integer>> labelCount = historyService.getLabelCount(loginId);
 		model.addAttribute("labelCount", labelCount);
 		model.addAttribute("searchMode", true);
 		model.addAttribute("keyword", keyword);
