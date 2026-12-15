@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/error.css}">
+    <title>400</title>
+</head>
+
+<body>
+
+    <main class="error-container">
+
+        <h1>400</h1>
+
+        <h2>Bad Request</h2>
+
+        <p>
+            リクエストの内容が正しくありませんでした。
+        </p>
+
+        <p>
+            入力内容や送信された情報をご確認ください。
+        </p>
+
+        <a th:href="@{/menu}">
+            ホームに戻る
+        </a>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/error.css}">
+    <title>500</title>
+</head>
+
+<body>
+
+    <main class="error-container">
+
+        <h1>500</h1>
+
+        <h2>Internal Server Error</h2>
+
+        <p>
+            サーバーで予期しないエラーが発生しました。
+        </p>
+
+        <p>
+            時間をおいてから、もう一度お試しください。
+        </p>
+        <a th:href="@{/menu}">
+            ホームに戻る
+        </a>
+
+    </main>
+
+</body>
+
+</html>
