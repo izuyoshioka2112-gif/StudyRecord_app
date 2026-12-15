@@ -17,6 +17,9 @@ public interface StudyReviewRepository extends JpaRepository<StudyReviewEntity, 
 
 	List<StudyReviewEntity> findByLoginIdAndDateBetween(Integer loginId, LocalDate startDate, LocalDate endDate);
 
+	// これ以上前のデータを取得（削除するため)
+	List<StudyReviewEntity> findByDateBefore(LocalDate limitDate);
+
 	//	検索
-	List<StudyReviewEntity> findByLoginIdAndMemoContaining(Integer loginId, String keyword);
+	List<StudyReviewEntity> findByLoginIdAndMemoContainingOrderByDateDesc(Integer loginId, String keyword);
 }

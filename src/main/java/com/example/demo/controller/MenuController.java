@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.constant.UrlConst;
 import com.example.demo.entity.Study_recordEntity;
+import com.example.demo.service.DataCleanupService;
 import com.example.demo.service.MenuService;
 import com.example.demo.service.StudyRecordService;
 
@@ -23,6 +24,7 @@ public class MenuController {
 
 	private final StudyRecordService recordService;
 	private final MenuService menuService;
+	private final DataCleanupService dataCleanupService;
 
 	@GetMapping(UrlConst.MENU)
 	public String view(Model model, Authentication authentication) {
@@ -30,6 +32,8 @@ public class MenuController {
 		menuService.setMenuData(model, loginId);
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", false);
+
+		dataCleanupService.oldDataRecord();
 
 		model.addAttribute("tomorrow", LocalDate.now().plusDays(1));
 
@@ -42,6 +46,8 @@ public class MenuController {
 		Integer loginId = menuService.getLoginId(authentication);
 		recordService.addRecord(loginId, studyDate, labelId, memo);
 
+		dataCleanupService.oldDataRecord();
+
 		return "redirect:/menu";
 	}
 
@@ -51,7 +57,7 @@ public class MenuController {
 		return "redirect:/menu";
 	}
 
-//	編集用
+	//	編集用
 	@GetMapping("/record/edit")
 	public String editRecord(@RequestParam Integer recordId, Model model, Authentication authentication) {
 		Integer loginId = menuService.getLoginId(authentication);

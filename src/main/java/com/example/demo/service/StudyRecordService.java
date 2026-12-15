@@ -25,7 +25,7 @@ public class StudyRecordService {
 	private final RecordLabelRepository recordLabelRepository;
 	private final StudyLabelRepository studyLabelRepository;
 
-//	保存用道具
+	//	保存用道具
 	private void setDate(Study_recordEntity recordEntity, Integer loginId, LocalDate studyDate, String memo) {
 		saveDateService.setDate(studyRecordRepository, recordEntity, loginId, studyDate, memo);
 	}
@@ -41,7 +41,7 @@ public class StudyRecordService {
 		}
 	}
 
-//	追加
+	//	追加
 	public void addRecord(Integer loginId, LocalDate studyDate, List<Integer> labelId, String memo) {
 
 		Study_recordEntity recordEntity = new Study_recordEntity();
@@ -54,13 +54,12 @@ public class StudyRecordService {
 
 	}
 
-//	リポジトリでDBのデータを引っ張ってきて、コントローラーに返してる
+	//	リポジトリでDBのデータを引っ張ってきて、コントローラーに返してる
 	public List<Study_recordEntity> getRecords(Integer loginId) {
 		return studyRecordRepository.findByLoginIdOrderByDateAsc(loginId);
 	}
 
-	@Transactional
-//	2つのDB削除を安全な1セットとして実行するため
+	@Transactional //	2つのDB削除を安全な1セットとして実行するため
 	public void deleteRcord(Integer recordId) {
 		recordLabelRepository.deleteById_RecordId(recordId);
 		studyRecordRepository.deleteById(recordId);
@@ -91,12 +90,28 @@ public class StudyRecordService {
 	@Transactional
 	public void upgateRecord(Integer recordId, Integer loginId, LocalDate studyDate, List<Integer> labelId,
 			String memo) {
-//		元々あるデータをレコードIDから引っ張ってくる
+		//		元々あるデータをレコードIDから引っ張ってくる
 		Study_recordEntity recordEntity = studyRecordRepository.findById(recordId).orElseThrow();
 		setDate(recordEntity, loginId, studyDate, memo);
 		recordLabelRepository.deleteById_RecordId(recordId);
 		satLabels(recordId, labelId);
 
+	}
+
+	@Transactional
+	public void deleteOldRecords(LocalDate limitDate) {
+		//		設定したDateより前のデータを取得する
+		List<Study_recordEntity> oldReviews = studyRecordRepository.findByDateBefore(limitDate);
+		if (!oldReviews.isEmpty()) {
+			//		これでIdだけ取り出す
+			List<Integer> reviewIds = oldReviews.stream()
+					.map(Study_recordEntity::getId)
+					.toList();
+
+			for (Integer reviewId : reviewIds) {
+				deleteRcord(reviewId);
+			}
+		}
 	}
 
 }

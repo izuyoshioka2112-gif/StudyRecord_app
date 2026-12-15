@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -49,17 +50,33 @@ public class HistoryService {
 	}
 
 	//	30日間のデータから、ラベルとセットで日数を返す
-	public Map<String, Integer> getLabelCount(Integer loginId) {
+	public Map<Integer, Map<String, Integer>> getLabelCount(Integer loginId) {
 
 		LocalDate endDate = LocalDate.now();
-		LocalDate startDate = endDate.minusDays(29);
+		LocalDate startDate = endDate.minusDays(89);
 
 		//		振り返りデータ一覧
 		List<StudyReviewEntity> reviewList = studyReviewRepository.findByLoginIdAndDateBetween(loginId, startDate,
 				endDate);
 
-		Map<String, Set<LocalDate>> labelDateMap = new HashMap<>();
+		Map<Integer, Map<String, Set<LocalDate>>> labelDateMap = new LinkedHashMap<>();
+		labelDateMap.put(30, new LinkedHashMap<>());
+		labelDateMap.put(60, new LinkedHashMap<>());
+		labelDateMap.put(90, new LinkedHashMap<>());
+
 		for (StudyReviewEntity review : reviewList) {
+
+			LocalDate date = review.getDate();
+
+			Integer period;
+
+			if (!date.isAfter(endDate.minusDays(60))) {
+				period = 90;
+			} else if (!date.isAfter(endDate.minusDays(30))) {
+				period = 60;
+			} else {
+				period = 30;
+			}
 
 			// Reviewに紐づくラベルを取得
 			List<ReviewLavelEntity> reviewLabels = reviewLabelRepository.findById_ReviewId(review.getId());
@@ -70,17 +87,20 @@ public class HistoryService {
 				StudyLabelEntity labels = labelRepository.findById(label.getId().getStudyId())
 						.orElseThrow();
 				// ラベル名ごとに日付を保存
-				labelDateMap
+				labelDateMap.get(period)
 						.computeIfAbsent(labels.getLabelName(), key -> new HashSet<>())
-						.add(review.getDate());
+						.add(date);
 			}
 		}
 		// 使用日数に変換
-		Map<String, Integer> labelCount = new HashMap<>();
-		//		自分でname, datesと名前つけてるよ〜
-		labelDateMap.forEach((name, dates) -> labelCount.put(name, dates.size()));
-
-		return labelCount;
+		Map<Integer, Map<String, Integer>> result = new LinkedHashMap<>();
+		labelDateMap.forEach((period, labelMap) -> {
+			Map<String, Integer> labelCount = new LinkedHashMap<>();
+			//		自分でname, datesと名前つけてるよ〜
+			labelMap.forEach((name, dates) -> labelCount.put(name, dates.size()));
+			result.put(period, labelCount);
+		});
+		return result;
 	}
 
 	//	指定した一件を返す
@@ -114,6 +134,8 @@ public class HistoryService {
 
 			labelMap.put(review.getId(), labels);
 		}
+		reviewList.sort(
+				(a, b) -> b.getDate().compareTo(a.getDate()));
 		model.addAttribute("searchList", reviewList);
 		model.addAttribute("searchLabelMap", labelMap);
 	}
@@ -121,14 +143,17 @@ public class HistoryService {
 	public void memoSearch(Model model, Integer loginId, String keyword) {
 
 		//		文字が含まれてるIDを取得
-		List<StudyReviewEntity> reviewList = studyReviewRepository.findByLoginIdAndMemoContaining(loginId, keyword);
-
+		List<StudyReviewEntity> reviewList = studyReviewRepository
+				.findByLoginIdAndMemoContainingOrderByDateDesc(loginId, keyword);// 日付が新しい順に並び替え
 		Map<Integer, List<StudyLabelEntity>> labelMap = new HashMap<>();
 		for (StudyReviewEntity review : reviewList) {
 			List<StudyLabelEntity> labels = reviewService.getLabels(review.getId());
 
 			labelMap.put(review.getId(), labels);
 		}
+		reviewList.sort(
+				(a, b) -> b.getDate().compareTo(a.getDate()));
+
 		model.addAttribute("searchList", reviewList);
 		model.addAttribute("searchLabelMap", labelMap);
 	}
