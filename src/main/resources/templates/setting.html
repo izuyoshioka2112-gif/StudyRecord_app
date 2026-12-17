@@ -3,41 +3,54 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/setting.css}">
     <script type="text/javascript" th:src="@{/webjars/jquery/4.0.0/jquery.min.js}"></script>
     <title>設定画面</title>
 </head>
 
 <body>
-    設定画面です！！
-    <div th:if="${labelList == null or #lists.isEmpty(labelList)}">
-        <!-- lists.isEmptyリストが空かどうか -->
-        <div th:text="${errorMsg}"></div>
-    </div>
-    <div th:unless="${labelList == null or #lists.isEmpty(labelList)}">
-        <div th:each="label : ${labelList}">
-            <span th:text="${label.labelName}"></span>
-            <div class="deleteLabel">
-                <form th:action="@{/label/delete}" method="post">
+    <!-- メインメニュー -->
+    <div th:replace="~{common/header :: header}"></div>
+    <main class="setting-main">
+        <h1>設定画面</h1>
+        <section class="setting-card">
+            <h2>勉強ラベルの管理</h2>
+            <!-- ラベルがない場合 -->
+            <div th:if="${labelList == null or #lists.isEmpty(labelList)}" class="empty-message">
+                <p th:text="${errorMsg}"></p>
+            </div>
+            <!-- ラベル一覧 -->
+            <div th:unless="${labelList == null or #lists.isEmpty(labelList)}" class="label-list">
+                <div class="setting-label" th:each="label : ${labelList}">
+                    <span class="label-name" th:text="${label.labelName}">
+                    </span>
+                    <form th:action="@{/label/delete}" method="post" class="deleteLabel">
+                        <input type="hidden" name="id" th:value="${label.id}">
+                        <button type="submit" class="delete-button">
+                            削除
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <!-- 区切り線 -->
+            <div class="setting-divider"></div>
 
-                    <input type="hidden" name="id" th:value="${label.id}">
-
-                    <button type="submit">削除</button>
-
+            <div class="add-label-section">
+                <h2>勉強ラベルの追加</h2>
+                <form th:action="@{/label/add}" method="post" class="add-label-form">
+                    <input type="text" name="labelName" placeholder="新しいラベルを入力" required>
+                    <button type="submit">
+                        追加
+                    </button>
                 </form>
             </div>
-        </div>
-    </div>
-    <div class="addLabel">
-        <label for="addLabel">勉強ラベルの追加</label>
-        <form th:action="@{/label/add}" method="post">
-
-            <input type="text" name="labelName">
-
-            <button type="submit">追加</button>
-
-        </form>
-    </div>
-    <a class="btn btn-light" th:href="@{/menu}">▶︎ ホームにもどる</a>
+        </section>
+        <!-- ホームに戻る -->
+        <a class="home-link" th:href="@{/menu}">
+            ▶ ホームにもどる
+        </a>
+    </main>
 </body>
 
 </html>

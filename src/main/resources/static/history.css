@@ -1,95 +1,403 @@
-/* =========================
-   検索結果
-========================= */
+/* ==========================
+   全体
+========================== */
 
-.review-record {
+body {
+    margin: 0;
+    background-color: #F7F6F0;
+    color: #59675B;
+    font-family: sans-serif;
+}
+
+/* ==========================
+   メインメニュー
+========================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 100vh;
+    padding: 30px 20px;
+    background-color: #E9EDE5;
+
     display: flex;
     flex-direction: column;
-    max-height: calc(85vh - 50px);
-    padding: 25px;
-    border: 1px solid #ddd;
+    box-sizing: border-box;
+    z-index: 5;
+}
+
+/* サイドバータイトル */
+.sidebar-title {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #59675B;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-link {
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #59675B;
+    text-decoration: none;
+}
+
+.sidebar-link:hover {
+    background-color: #DCE5D8;
+    color: #59675B;
+}
+
+.sidebar-link.active {
+    background-color: #D5DFD1;
+    color: #59675B;
+    font-weight: bold;
+}
+
+.sidebar-logout {
+    margin-top: auto;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    color: #59675B;
+    cursor: pointer;
+}
+
+/* ==========================
+   画面全体
+========================== */
+
+.history-layout {
+    min-height: 100vh;
+}
+
+/* ==========================
+   左側の検索サイドバー
+========================== */
+
+.history-sidebar {
+    position: fixed;
+    top: 0;
+    left: 230px;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 30px 22px;
+
+    background-color: #F0F1EB;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 5;
+}
+
+.history-sidebar>h2 {
+    margin-bottom: 35px;
+    font-size: 22px;
+    color: #59675B;
+}
+
+.sidebar-section h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #59675B;
+}
+
+.sidebar-description {
+    margin-bottom: 15px;
+    color: #8A9488;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sidebar-divider {
+    height: 1px;
+    margin: 28px 0;
+    background-color: #D5DFD1;
+}
+
+/* ==========================
+   ラベル検索
+========================== */
+
+.label-search-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-search-list form {
+    margin: 0;
+}
+
+.label-button {
+    width: 100%;
+    padding: 12px 15px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background-color: #FFFFFF;
+    color: #59675B;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.label-button:hover {
+    background-color: #F7F6F0;
+}
+
+.label-button.selected {
+    background-color: #829581;
+    color: white;
+    font-weight: bold;
+}
+
+/* ラベルがない場合 */
+
+.sidebar-empty {
+    padding: 13px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    color: #929B90;
+    font-size: 13px;
+}
+
+/* ==========================
+   メモ検索
+========================== */
+
+.memo-search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.memo-search-form input {
+    width: 100%;
+    padding: 12px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+    color: #59675B;
+    font-size: 14px;
+}
+
+.memo-search-form input:focus {
+    outline: none;
+    border-color: #829581;
+    box-shadow: 0 0 0 3px rgba(130, 149, 129, 0.15);
+}
+
+.memo-search-form button {
+    padding: 11px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #829581;
+    color: white;
+    cursor: pointer;
+}
+
+.memo-search-form button:hover {
+    background-color: #6F866F;
+}
+
+/* ==========================
+   メインコンテンツ
+========================== */
+
+.history-main {
+    margin-left: 480px;
+    padding: 35px;
+
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+h1 {
+    margin-bottom: 35px;
+    color: #59675B;
+}
+
+/* ==========================
+   ラベルの学習状況
+========================== */
+
+.label-record {
+    margin-bottom: 30px;
+    padding: 20px;
+
+    background-color: #FFFFFF;
+    border-radius: 20px;
+}
+
+.label-record>h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #59675B;
+}
+
+.label-item {
+    margin-bottom: 20px;
+}
+
+.label-item:last-child {
+    margin-bottom: 0;
+}
+
+.label-item>h3 {
+    margin-bottom: 12px;
+    font-size: 17px;
+    color: #59675B;
+}
+
+/* ラベル名と日数 */
+
+.label-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    color: #59675B;
+}
+
+/* プログレスバー */
+
+.progress {
+    width: 100%;
+    height: 12px;
+
+    margin-bottom: 15px;
+
+    background-color: #E9EDE5;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.review-record h2 {
-    flex-shrink: 0;
+.progress-bar {
+    height: 100%;
+    background-color: #829581;
+    border-radius: 20px;
+}
+
+/* データがない場合 */
+
+.period-empty {
+    margin: 0;
+    padding: 12px;
+
+    background-color: #F7F6F0;
+    border-radius: 10px;
+
+    color: #8A9488;
+    font-size: 14px;
+}
+
+/* ==========================
+   過去の記録
+========================== */
+
+.history-record {
+    margin-top: 25px;
+}
+
+.history-record>h2 {
+    margin-bottom: 20px;
     font-size: 24px;
+    color: #59675B;
+}
+
+/* 記録カード */
+
+.study-card {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 25px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
+    border-radius: 20px;
+
+    box-sizing: border-box;
+}
+
+/* 各項目 */
+
+.study-info {
     margin-bottom: 20px;
 }
 
-.review-item {
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 15px;
-    margin-bottom: 20px;
-}
-
-.review-info {
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.review-labels {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-left: 20px;
-    margin-bottom: 15px;
-}
-
-.review-labels li {
-    font-size: 16px;
-}
-
-.review-note {
-    color: #888;
-    font-size: 16px;
+.study-info:last-child {
     margin-bottom: 0;
+}
+
+.study-info h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #829581;
+}
+
+.study-info p {
+    margin: 0;
+    color: #59675B;
+    line-height: 1.7;
+}
+
+/* ラベル */
+
+.study-labels {
+    display: inline-block;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.study-labels span {
+    display: inline-block;
+    padding: 7px 15px;
+
+    background-color: #E9EDE5;
+    border-radius: 20px;
+
+    font-size: 14px;
+}
+
+/* メモ */
+
+.study-memo {
+    line-height: 1.7;
     white-space: pre-wrap;
 }
 
-/* 検索結果一覧のスクロール */
-.review-list {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 10px;
-}
-
-/* =========================
-   ラベルボタン
-========================= */
-
-.label-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.label-button {
-    padding: 10px 20px;
-    border: 1px solid #ddd;
-    border-radius: 20px;
-    background-color: white;
-    cursor: pointer;
-}
-
-.label-button.selected {
-    background-color: #19a45b;
-    color: white;
-    border-color: #19a45b;
-}
-
-/* =========================
-   オーバーレイ
-========================= */
-
 .overlay {
     position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #00000041;
     z-index: 10;
 }
 
@@ -97,40 +405,79 @@
     display: none;
 }
 
-/* =========================
-   検索カード全体
-========================= */
-
 .search-card {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 
-    width: 80%;
-    max-width: 800px;
+    width: 650px;
+    max-width: 90%;
     max-height: 85vh;
+    overflow-y: auto;
 
-    z-index: 11;
-    background: white;
-    padding: 25px;
+    padding: 30px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
     border-radius: 20px;
-    overflow: hidden;
+
+    box-sizing: border-box;
+    z-index: 20;
 }
 
-/* =========================
-   スクロールバー
-========================= */
+/* 検索結果 */
 
-.review-list::-webkit-scrollbar {
-    width: 8px;
+.review-record>h2 {
+    margin-bottom: 25px;
+    color: #59675B;
 }
 
-.review-list::-webkit-scrollbar-thumb {
-    background-color: #ccc;
+.review-record>a button {
+    padding: 9px 18px;
+    margin-bottom: 20px;
+
+    border: none;
     border-radius: 10px;
+
+    background-color: #E9EDE5;
+    color: #59675B;
+    cursor: pointer;
 }
 
-.review-list::-webkit-scrollbar-track {
-    background-color: #f5f5f5;
+.review-item {
+    padding: 20px;
+    margin-bottom: 15px;
+
+    background-color: #F7F6F0;
+    border-radius: 15px;
+}
+
+.review-info {
+    margin-bottom: 12px;
+    color: #59675B;
+}
+
+.review-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 0;
+    margin-bottom: 12px;
+
+    list-style: none;
+}
+
+.review-labels li {
+    padding: 6px 13px;
+    background-color: #E9EDE5;
+    border-radius: 20px;
+}
+
+.review-note {
+    margin: 0;
+    color: #59675B;
+    white-space: pre-wrap;
+    line-height: 1.7;
 }

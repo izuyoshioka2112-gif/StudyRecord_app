@@ -2,42 +2,48 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-    <script type="text/javascript" th:src="@{/webjars/jquery/4.0.0/jquery.min.js}"></script>
     <meta charset="UTF-8">
     <title>ログイン画面</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+
+    <!-- 自作CSS -->
+    <link rel="stylesheet" th:href="@{/login.css}">
 </head>
 
 <body>
-    <div th:insert="common/sourceList::sourceList"></div>
-    <!-- <div th:replace="common/messageIcon::messageIcon"></div> 丸ごと入れ替え-->
-    <div class="container-fluid">
+
+    <div class="login-card">
+
         <h1>ログイン画面</h1>
-        <!-- <div class="alert alert-primary d-flex align-items-center" role="alert">
-            <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img" aria-label="警告">
-                <use href="#info-fill"></use>
-            </svg> -->
-        <div th:text="${errorMsg}"></div>
-        <!-- </div> -->
-        <!-- <span th:text="${errorMsg}"></span> -->
+
+        <p class="description">登録済みのユーザでログインしてください</p>
+
+        <!-- エラーメッセージ -->
+        <div class="error-message" th:if="${errorMsg}" th:text="${errorMsg}"></div>
+
+        <!-- ログインフォーム -->
         <form th:action="@{/login}" method="post" th:object="${loginForm}">
-            <div class="form-group">
-                <div class="col-3 col-md-2 col-xxl-1">
-                    <!-- md が768px以上、`xxl` が1400px以上 -->
-                    <div class="login">
-                        <label for="loginId"> ログインID</label>
-                        <input class="form-control" type="text" th:field="*{loginId}">
-                    </div>
-                    <div class="password">
-                        <label for="password"> パスワード</label>
-                        <input class="form-control" type="password" th:field="*{password}">
-                    </div>
-                    <input class="btn btn-primary mt-4 mb-4" type="submit" value="ログイン">
-                </div>
+
+            <div class="mb-3">
+                <label for="loginId" class="form-label">ログインID</label>
+                <input type="text" class="form-control" th:field="*{loginId}">
             </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">パスワード</label>
+                <input type="password" class="form-control" th:field="*{password}">
+            </div>
+
+            <input type="submit" class="btn btn-primary" value="ログイン">
+
         </form>
-        <a th:href="@{/signup}">▶︎ ユーザ登録はこちら</a>
+
+        <a class="signup-link" th:href="@{/signup}">ユーザ登録はこちら</a>
+
     </div>
+
 </body>
 
 </html>

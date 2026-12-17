@@ -3,43 +3,57 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-    <script type="text/javascript" th:src="@{/webjars/jquery/4.0.0/jquery.min.js}"></script>
     <title>ユーザ登録画面</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+
+    <!-- ログイン画面と共通CSS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/login.css}">
 </head>
 
 <body>
-    <div th:insert="common/sourceList::sourceList"></div>
-    <!-- <div th:replace="common/messageIcon::messageIcon"></div> -->
-    <div class="container-fluid">
+
+    <div class="login-card">
+
         <h1>新規登録</h1>
-        <!-- <div class="alert alert-primary d-flex align-items-center" role="alert">
-            <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img" aria-label="警告">
-                <use href="#info-fill"></use>
-            </svg> -->
-        <div th:text="${message}"></div>
-        <!-- </div> -->
+
+        <p class="description">アカウント情報を入力してください</p>
+
+        <!-- メッセージ -->
+        <div class="error-message" th:if="${message}" th:text="${message}"></div>
+
+        <!-- 登録フォーム -->
         <form th:action="@{/signup}" method="post" th:object="${signupForm}">
-            <div class="form-group">
-                <div class="col-3 col-md-2 col-xxl-1">
-                    <div class="login">
-                        <label class="loginId"> ログインID</label>
-                        <input class="form-control" type="text" th:field="*{loginId}">
-                    </div>
-                    <span class="text-danger" th:if="${#fields.hasErrors('loginId') and hideFieldErrors != true}"
-                        th:errors="*{loginId}"></span>
-                    <div class="password">
-                        <label class="password"> パスワード</label>
-                        <input class="form-control" type="password" th:field="*{password}">
-                    </div>
-                    <span class="text-danger" th:if="${#fields.hasErrors('password') and hideFieldErrors != true}"
-                        th:errors="*{password}"></span>
-                </div>
+
+            <!-- ログインID -->
+            <div class="mb-3">
+                <label for="loginId" class="form-label">ログインID</label>
+                <input type="text" class="form-control" th:field="*{loginId}">
+                <span class="text-danger" th:if="${#fields.hasErrors('loginId') and hideFieldErrors != true}"
+                    th:errors="*{loginId}">
+                </span>
             </div>
-            <input class="btn btn-primary mt-4 mb-4" type="submit" value="ユーザ登録">
+
+            <!-- パスワード -->
+            <div class="mb-3">
+                <label for="password" class="form-label">パスワード</label>
+                <input type="password" class="form-control" th:field="*{password}">
+                <span class="text-danger" th:if="${#fields.hasErrors('password') and hideFieldErrors != true}"
+                    th:errors="*{password}">
+                </span>
+            </div>
+
+            <!-- 登録ボタン -->
+            <input type="submit" class="btn btn-primary" value="ユーザ登録">
+
         </form>
-        <a th:href="@{/login}">▶︎ ログイン画面へ戻る</a>
+
+        <!-- ログイン画面へ戻る -->
+        <a class="signup-link" th:href="@{/login}">ログイン画面へ戻る</a>
+
     </div>
+
 </body>
 
 </html>
