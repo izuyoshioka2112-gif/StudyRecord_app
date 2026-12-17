@@ -1,0 +1,75 @@
+body {
+    background-color: #F7F6F0;
+    color: #59675B;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ログインカード */
+.login-card {
+    width: 430px;
+    padding: 40px;
+    background-color: white;
+    border-radius: 20px;
+}
+
+/* タイトル */
+h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #59675B;
+}
+
+/* 説明文 */
+.description {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 入力欄 */
+.form-control {
+    background-color: #F8F7F2;
+    border: 1px solid #E5E5DA;
+}
+
+.form-control:focus {
+    border-color: #829581;
+    box-shadow: 0 0 0 0.2rem rgba(130, 149, 129, 0.2);
+}
+
+/* ログインボタン */
+.btn-primary {
+    width: 100%;
+    background-color: #829581;
+    border-color: #829581;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #6F866F;
+    border-color: #6F866F;
+}
+
+/* ユーザ登録リンク */
+.signup-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #829581;
+    text-decoration: none;
+}
+
+.signup-link:hover {
+    color: #59675B;
+    text-decoration: underline;
+}
+
+/* エラーメッセージ */
+.error-message {
+    color: #B85C50;
+    margin-bottom: 15px;
+}

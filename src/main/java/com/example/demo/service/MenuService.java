@@ -36,14 +36,14 @@ public class MenuService {
 
 	// 保存したデータを取得
 	public void setMenuData(Model model, Integer loginId) {
-//		ラベルを取得
+		//		ラベルを取得
 		List<StudyLabelEntity> labelList = labelService.getLabels(loginId);
 		model.addAttribute("labelList", labelList);
 
 		String message = AppUtil.getMessage(messageSource, MsgConstant.DATA_LABEL_ERROR);
 		model.addAttribute("errorMsg", message);
 
-//		勉強記録を取得
+		//		勉強記録を取得
 		List<Study_recordEntity> studyList = recordService.getRecords(loginId);
 
 		Map<Integer, List<StudyLabelEntity>> labelMap = new HashMap<>();
@@ -57,5 +57,12 @@ public class MenuService {
 
 		model.addAttribute("tomorrow", LocalDate.now().plusDays(1));
 
+	}
+
+	public void setDate(Model model) {
+		LocalDate today = LocalDate.now();
+		model.addAttribute("today", today);
+		model.addAttribute("yesterday", today.minusDays(1));
+		model.addAttribute("tomorrow", today.plusDays(1));
 	}
 }

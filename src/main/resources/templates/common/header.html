@@ -2,14 +2,19 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <body>
-    <nav class="navbar bg-info navbar-dark" th:fragment="header">
-        <div class="container-fluid">
-            <a class="navbar-brand" th:href="@{/menu}">勉強記録画面</a>
-            <a th:href="@{/setting}">設定</a>
-            <form th:action="@{/logout}" method="post">
-                <input type="submit" class="btn btn-light" value="ログアウト">
-            </form>
+    <nav class="sidebar" th:fragment="header">
+
+        <h2 class="sidebar-title">Study Note</h2>
+
+        <div class="sidebar-menu">
+            <a th:href="@{/menu}" class="sidebar-link active">勉強画面</a>
+            <a th:href="@{/history}" class="sidebar-link active">学習履歴</a>
+            <a th:href="@{/setting}" class="sidebar-link active">設定</a>
         </div>
+
+        <form th:action="@{/logout}" method="post" class="sidebar-logout">
+            <button type="submit" class="logout-button">ログアウト</button>
+        </form>
     </nav>
 </body>
 

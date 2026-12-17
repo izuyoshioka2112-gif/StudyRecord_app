@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" th:href="@{/study1.css}">
+    <link rel="stylesheet" th:href="@{/menu.css}">
     <title>勉強画面トップ</title>
     <script th:src="@{/menu.js}"></script>
 </head>
@@ -17,86 +17,167 @@
     </div>
     <!-- 背景 -->
     <div th:class="${editMode or reviewMode} ? 'overlay' : 'overlay hidden'"></div>
+    <div class="main-content">
 
-    <h1>勉強画面</h1>
-    <div class="container-fluid">
-        <h2>勉強予定登録ノート</h2>
-        <div th:text="${message}"></div>
+        <!-- 勉強予定登録エリア -->
+        <div class="plan-panel">
 
-        <!-- 右下に固定 -->
-        <button class="menu-button" onclick="toggleDetail()">記録する</button>
-
-        <div th:class="${editMode} ? 'study-detail' : 'study-detail hidden'">
-            <!-- もしeditModeがTrueなら/edit -->
-            <form th:action="${editMode} ? @{/record/update} : @{/record/add}" method="post">
-                <div class="form-group">
-                    <input type="hidden" name="recordId" th:if="${editMode}" th:value="${study.id}">
-                    <div th:text="${dateMessage}">
-                        <!-- ここのテキストには、〇〇日の変更という文字を入れたい -->
-                    </div>
-                    <!-- 日付 -->
-                    <div class="dateStudy">
-                        <label for="dateStudy">いつの予定？</label>
-                        <input type="date" id="start" name="studyDate" th:value="${editMode ? study.date : tomorrow}" />
-                    </div>
-
-                    <!-- 勉強ラベル -->
-                    <div class="labelStudy">
-                        <label for="labelStudy">何する？</label>
-
-                        <div th:each="label : ${labelList}">
-                            <input type="checkbox" name="labelId" th:value="${label.id}" th:id="'label-' + ${label.id}"
-                                th:checked="${editMode and selectLabeList.contains(label.id)}">
-                            <!-- containsはselectedLabelIdsの中にlabel.idがあるかどうか見てる -->
-
-                            <span th:text="${label.labelName}"></span>
-                        </div>
-                    </div>
-                    <!-- メモ -->
-                    <div class="memoStudy">
-                        <label for="memoStudy">メモ</label>
-
-                        <textarea id="story" name="memo" rows="5" cols="33"
-                            th:text="${editMode ? study.memo : '特になし！'}"></textarea>
-                    </div>
-
+            <div class="plan-panel-header">
+                <div>
+                    <h2>勉強画面</h2>
                 </div>
 
-                <!-- 登録ボタン -->
-                <input class="btn btn-primary mt-4 mb-4" type="submit" th:value="${editMode ? '予定を更新！' : '予定を登録！'}">
-                <a th:href="@{/menu}">▶︎ もどる</a>
+                <button class="menu-button" onclick="toggleDetail()">
+                    ＋ 記録する
+                </button>
+            </div>
+
+            <!-- メッセージ -->
+            <div class="message" th:if="${message}" th:text="${message}"></div>
+
+        </div>
+
+        <!-- 予定登録・編集モーダル -->
+        <div th:class="${editMode} ? 'study-detail' : 'study-detail hidden'">
+
+            <form th:action="${editMode} ? @{/record/update} : @{/record/add}" method="post">
+
+                <input type="hidden" name="recordId" th:if="${editMode}" th:value="${study.id}">
+
+                <!-- モーダルタイトル -->
+                <div class="modal-header">
+                    <h2 th:text="${editMode} ? '予定を編集' : '予定を登録'"></h2>
+                </div>
+
+                <!-- 日付 -->
+                <div class="form-field dateStudy">
+                    <label for="start">予定日</label>
+                    <input type="date" id="start" name="studyDate" th:value="${editMode ? study.date : tomorrow}">
+                </div>
+
+                <!-- ラベル -->
+                <div class="form-field labelStudy">
+                    <label class="field-title">学習内容</label>
+
+                    <div class="label-options">
+
+                        <!-- ラベルが存在しない場合 -->
+                        <p th:if="${#lists.isEmpty(labelList)}">
+                            ラベルが登録されていません。設定画面からラベルを登録してください。
+                        </p>
+
+                        <!-- ラベルが存在する場合 -->
+                        <div class="label-option" th:each="label : ${labelList}">
+
+                            <input type="checkbox" name="labelId" th:value="${label.id}" th:id="'label-' + ${label.id}"
+                                th:checked="${editMode and selectLabeList.contains(label.id)}">
+
+                            <label th:for="'label-' + ${label.id}" th:text="${label.labelName}">
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- メモ -->
+                <div class="form-field memoStudy">
+                    <label for="story">メモ</label>
+
+                    <textarea id="story" name="memo" rows="5" placeholder="例：前回の復習をする"
+                        th:text="${editMode ? study.memo : '特になし！'}"></textarea>
+                </div>
+
+                <!-- ボタン -->
+                <div class="modal-actions">
+                    <input type="submit" class="modal-submit" th:value="${editMode ? '予定を更新する' : '予定を登録する'}">
+
+                    <a th:href="@{/menu}" class="cancel-link">キャンセル</a>
+                </div>
+
             </form>
         </div>
 
-        <!-- 振り返り -->
+        <!-- 振り返りモーダル -->
         <div th:class="${reviewMode} ? 'study-detail' : 'study-detail hidden'">
             <div th:replace="~{review :: review}"></div>
         </div>
 
-        <!-- フォームの下 -->
-        <a th:href="@{/history}">▶︎ 履歴ページを開く</a>
-    </div>
-    <!-- 一旦ここに記録したものを並べる（編集可能） -->
-    <div class="study-card" th:each="study : ${studyList}">
-        <p th:text="${study.date}"></p>
-        <div th:each="label : ${labelMap[study.id]}">
-            <span th:text="${label.labelName}"></span>
-        </div>
-        <p th:text="${study.memo}"></p>
-        <form th:action="@{/record/edit}" method="get">
-            <input type="hidden" name="recordId" th:value="${study.id}">
-            <button type="submit" onclick="toggleDetail()">編集</button>
-        </form>
-        <form th:action="@{/record/delete}" method="post">
-            <input type="hidden" name="recordId" th:value="${study.id}">
-            <button type="submit">削除</button>
-        </form>
-        <form th:action="@{/record/get/review}" method="get">
-            <input type="hidden" name="recordId" th:value="${study.id}">
-            <button type="submit" th:if="${study.date.isBefore(tomorrow)}">振り返る</button>
-        </form>
-    </div>
+        <!-- 登録済みの予定一覧 -->
+        <div class="study-list">
+            <!-- 予定がない場合 -->
+            <div th:if="${#lists.isEmpty(studyList)}" class="empty-message">
+                まだ勉強予定が登録されていません。
+            </div>
 
+            <!-- 予定カード -->
+            <div class="study-card" th:each="study : ${studyList}">
+
+                <!-- 日付 -->
+                <div class="study-card-header">
+                    <p class="study-date">
+
+                        <span th:if="${study.date.equals(today)}">今日</span>
+                        <span th:if="${study.date.equals(tomorrow)}">明日</span>
+                        <span th:if="${study.date.equals(yesterday)}">昨日</span>
+
+                        <span th:if="${!study.date.equals(today)
+                                  and !study.date.equals(tomorrow)
+                                  and !study.date.equals(yesterday)}" th:text="${study.date}">
+                        </span>
+
+                    </p>
+                </div>
+
+                <!-- ラベル -->
+                <div class="study-info">
+                    <p class="study-info-title">ラベル</p>
+
+                    <div class="study-labels">
+                        <span th:each="label : ${labelMap[study.id]}" th:text="${label.labelName}">
+                        </span>
+                    </div>
+                </div>
+
+                <!-- メモ -->
+                <div class="study-info">
+                    <p class="study-info-title">メモ</p>
+
+                    <p class="study-memo" th:text="${study.memo}"></p>
+                </div>
+                <!-- 操作ボタン -->
+                <div class="study-actions">
+
+                    <form th:if="${study.date.isBefore(tomorrow)}" th:action="@{/record/get/review}" method="get">
+
+                        <input type="hidden" name="recordId" th:value="${study.id}">
+
+                        <button type="submit" class="action-button">
+                            振り返る
+                        </button>
+                    </form>
+
+                    <form th:action="@{/record/edit}" method="get">
+                        <input type="hidden" name="recordId" th:value="${study.id}">
+
+                        <button type="submit" class="action-button">
+                            編集
+                        </button>
+                    </form>
+
+                    <form th:action="@{/record/delete}" method="post" onsubmit="return confirm('この予定を削除しますか？');">
+
+                        <input type="hidden" name="recordId" th:value="${study.id}">
+
+                        <button type="submit" class="action-button delete-button">
+                            削除
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
 </body>
 
 </html>

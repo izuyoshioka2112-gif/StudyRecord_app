@@ -4,107 +4,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/history.css}">
     <script th:src="@{/menu.js}"></script>
-
-    <!-- study1は一時的な形作りにすぎない -->
-    <link rel="stylesheet" th:href="@{/study1.css}">
-    <title>過去の記録</title>
+    <title>学習履歴</title>
 </head>
 
 <body>
+    <!-- メインメニュー -->
+    <div th:replace="~{common/header :: header}"></div>
     <!-- 背景を暗くする -->
     <div th:class="${searchMode} ? 'overlay' : 'overlay hidden'"></div>
-
     <!-- 検索結果カード -->
     <div th:if="${searchMode}" class="search-card">
         <div th:replace="~{search :: search}"></div>
     </div>
+    <!-- 画面全体 -->
+    <div class="history-layout">
 
-    <a th:href="@{/menu}">▶︎ ホームにもどる</a>
+        <aside class="history-sidebar">
+            <h2>記録を検索</h2>
+            <!-- ラベル検索 -->
+            <section class="sidebar-section">
+                <h3>ラベル検索</h3>
+                <p class="sidebar-description">
+                    ラベルから記録を探します。
+                </p>
 
-    <div th:if="${searchMode ? #lists.isEmpty(searchList) : #lists.isEmpty(studyList)}">
-        <p th:text="${errorMsg}"></p>
-    </div>
+                <!-- ラベルがない場合 -->
+                <div th:if="${labelListAll == null or #lists.isEmpty(labelListAll)}" class="sidebar-empty">
+                    登録されているラベルはありません。
+                </div>
 
-    <div class="label-record">
-        <h2>過去30日間のラベル記録</h2>
+                <!-- ラベル一覧 -->
+                <div class="label-search-list" th:unless="${labelListAll == null or #lists.isEmpty(labelListAll)}">
+                    <form th:each="label : ${labelListAll}" th:action="@{/label/search}" method="post">
+                        <input type="hidden" name="labelId" th:value="${label.id}">
+                        <button type="submit" th:text="${label.labelName}" th:class="${selectedLabelId != null and selectedLabelId == label.id}
+                                ? 'label-button selected'
+                                : 'label-button'">
+                        </button>
+                    </form>
+                </div>
+            </section>
+            <div class="sidebar-divider"></div>
+            <!-- メモ検索 -->
+            <section class="sidebar-section">
+                <h3>メモ検索</h3>
+                <p class="sidebar-description">
+                    メモの内容から記録を探します。
+                </p>
+                <form th:action="@{/memo/search}" method="post" class="memo-search-form">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="キーワードを入力">
+                    <button type="submit">
+                        検索する
+                    </button>
+                </form>
+            </section>
+        </aside>
 
-        <div class="label-item" th:each="period : ${labelCount}">
+        <main class="history-main">
+            <h1>学習履歴</h1>
+            <section class="label-record">
+                <h2>ラベルの学習状況</h2>
+                <div class="label-item" th:each="period : ${labelCount}">
+                    <h3 th:text="過去 + ${period.key} + '日間'"></h3>
 
-            <h2 th:text="${period.key} + '日間'"></h2>
-            <!-- データがある場合 -->
-            <div th:if="${!period.value.isEmpty()}">
+                    <!-- データがある場合 -->
+                    <div th:if="${!period.value.isEmpty()}">
+                        <div class="label-progress-item" th:each="entry : ${period.value}">
+                            <!-- ラベル名と日数 -->
+                            <div class="label-info">
+                                <span th:text="${entry.key}"></span>
+                                <span th:text="${entry.value} + '日'"></span>
+                            </div>
 
-                <div th:each="entry : ${period.value}">
-                    <!-- ラベル名と日数 -->
-                    <div class="label-info">
-                        <span th:text="${entry.key}"></span>
-                        <span th:text="${entry.value} + '日'"></span>
-                    </div>
-
-                    <!-- プログレスバー -->
-                    <div class="progress">
-                        <div class="progress-bar" th:style="|width: ${entry.value * 100 / 30}%|">
+                            <!-- プログレスバー -->
+                            <div class="progress">
+                                <div class="progress-bar" th:style="|width: ${entry.value * 100 / 30}%|">
+                                </div>
+                            </div>
                         </div>
                     </div>
+                    <!-- データがない場合 -->
+                    <p th:if="${period.value.isEmpty()}" class="period-empty">
+                        データがありません
+                    </p>
                 </div>
-            </div>
-            <!-- データがない場合 -->
-            <p th:if="${period.value.isEmpty()}">
-                データがありません
-            </p>
-        </div>
+            </section>
 
+            <section class="history-record">
+                <h2>過去の記録</h2>
 
-        <h3>履歴</h3>
-        <div class="study-card" th:each="study : ${studyList}">
-            <label>日付</label>
-            <p th:text="${study.date}"></p>
+                <!-- 記録がない場合 -->
+                <div th:if="${studyList == null or #lists.isEmpty(studyList)}" class="period-empty">
+                    記録がありません。
+                </div>
 
-            <label>ラベル</label>
-            <div th:each="label : ${labelMap[study.id]}">
-                <span th:text="${label.labelName}"></span>
-            </div>
+                <!-- 記録一覧 -->
+                <div class="study-card" th:each="study : ${studyList}">
+                    <!-- 日付 -->
+                    <div class="study-info">
+                        <h3>日付</h3>
+                        <p th:text="${study.date}"></p>
+                    </div>
 
-            <label>メモ</label>
-            <p th:text="${study.memo}"></p>
-        </div>
+                    <!-- ラベル -->
+                    <div class="study-info">
+                        <h3>ラベル</h3>
+                        <div class="study-labels" th:each="label : ${labelMap[study.id]}">
+                            <span th:text="${label.labelName}"></span>
+                        </div>
+                    </div>
 
-        <div th:if="${labelListAll == null or #lists.isEmpty(labelListAll)}">
-            <!-- lists.isEmptyリストが空かどうか -->
-            <div th:text="${errorMsg}"></div>
-        </div>
-        <div th:unless="${labelListAll == null or #lists.isEmpty(labelListAll)}">
-            <div class="labelSearch">
-                <h3>検索ラベル</h3>
-
-                <div th:unless="${labelListAll == null or #lists.isEmpty(labelListAll)}">
-                    <div class="deleteLabel">
-                        <form th:each="label : ${labelListAll}" th:action="@{/label/search}" method="post">
-
-                            <input type="hidden" name="labelId" th:value="${label.id}">
-
-                            <button type="submit" th:text="${label.labelName}" th:class="${selectedLabelId != null and selectedLabelId == label.id}
-                                        ? 'label-button selected'
-                                        : 'label-button'">
-                            </button>
-
-                        </form>
+                    <!-- メモ -->
+                    <div class="study-info">
+                        <h3>メモ</h3>
+                        <p class="study-memo" th:text="${study.memo}">
+                        </p>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
+        </main>
+    </div>
 
-        <form th:action="@{/memo/search}" method="post">
-            <input type="text" name="keyword" th:value="${keyword}" placeholder="メモ検索">
-
-            <button type="submit">検索</button>
-        </form>
-
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

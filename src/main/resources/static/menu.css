@@ -1,0 +1,490 @@
+/* ==========================
+   全体
+========================== */
+
+body {
+    margin: 0;
+    background-color: #F7F6F0;
+    color: #59675B;
+    font-family: sans-serif;
+}
+
+/* ==========================
+   左サイドバー
+========================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 100vh;
+    padding: 30px 20px;
+    background-color: #E9EDE5;
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* サイドバータイトル */
+.sidebar-title {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #59675B;
+}
+
+/* メニュー */
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-link {
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #59675B;
+    text-decoration: none;
+}
+
+.sidebar-link:hover {
+    background-color: #DCE5D8;
+    color: #59675B;
+}
+
+/* 現在開いているページ */
+.sidebar-link.active {
+    background-color: #D5DFD1;
+    color: #59675B;
+    font-weight: bold;
+}
+
+/* ログアウトを一番下に配置 */
+.sidebar-logout {
+    margin-top: auto;
+}
+
+/* ログアウトボタン */
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    color: #59675B;
+    cursor: pointer;
+}
+
+/* ==========================
+   メイン画面
+========================== */
+
+.main-content {
+    margin-left: 230px;
+    padding: 35px;
+}
+
+/* ページタイトル */
+.main-content h1 {
+    margin-bottom: 35px;
+    color: #59675B;
+}
+
+/* 勉強ノート */
+.container-fluid {
+    padding: 30px;
+    margin-bottom: 30px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+}
+
+/* ==========================
+   記録・予定カード
+========================== */
+
+.study-card {
+    width: 100%;
+    margin: 20px 0;
+    padding: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+/* カード内の日付 */
+.study-card p:first-child {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* 日付 */
+.study-date {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ラベル */
+.study-card span,
+.study-labels span {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-right: 8px;
+    margin-bottom: 5px;
+    background-color: #E9EDE5;
+    border-radius: 20px;
+}
+
+/* メモ */
+.study-memo {
+    margin: 0;
+    color: #59675B;
+    line-height: 1.7;
+}
+
+/* ラベル・メモの項目 */
+.study-info {
+    margin-top: 20px;
+}
+
+/* 項目名 */
+.study-info-title {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #829581;
+}
+
+/* ==========================
+   カード内の操作ボタン
+========================== */
+
+/* ボタンを右下に横並び */
+.study-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.study-actions form {
+    margin: 0;
+}
+
+/* 操作ボタン */
+.action-button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #E9EDE5;
+    color: #59675B;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background-color: #D5DFD1;
+}
+
+/* 削除ボタン */
+.delete-button {
+    background-color: #F5E8E5;
+    color: #A45F55;
+}
+
+.delete-button:hover {
+    background-color: #EED8D3;
+}
+
+/* 予定がない場合 */
+.empty-message {
+    padding: 30px;
+    background-color: white;
+    border-radius: 20px;
+    color: #829581;
+}
+
+/* ==========================
+   記録するボタン
+========================== */
+
+.menu-button {
+    position: fixed;
+    top: 30px;
+    right: 35px;
+    bottom: auto;
+
+    width: auto;
+    height: auto;
+
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+
+    background-color: #829581;
+    color: white;
+    cursor: pointer;
+
+    z-index: 5;
+}
+
+.menu-button:hover {
+    background-color: #6F866F;
+}
+
+/* ==========================
+   共通ボタン
+========================== */
+
+.btn-primary {
+    background-color: #829581;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    padding: 10px 18px;
+}
+
+.btn-primary:hover {
+    background-color: #6F866F;
+    color: white;
+}
+
+/* ==========================
+   入力欄
+========================== */
+
+.form-control,
+textarea,
+input[type="date"] {
+    border: 1px solid #E5E5DA;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #F8F7F2;
+}
+
+/* ==========================
+   モーダル
+========================== */
+
+.study-detail {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 650px;
+    max-width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 40px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
+    border-radius: 24px;
+
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+/* モーダルタイトル */
+.modal-header {
+    margin-bottom: 30px;
+}
+
+.modal-header h2 {
+    margin-bottom: 10px;
+    font-size: 28px;
+    color: #59675B;
+}
+
+.modal-header p {
+    margin: 0;
+    color: #8A9488;
+    font-size: 14px;
+}
+
+/* 各入力項目 */
+.form-field {
+    margin-bottom: 28px;
+}
+
+.form-field>label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #59675B;
+}
+
+/* 説明文 */
+.field-description {
+    margin: -3px 0 12px;
+    font-size: 13px;
+    color: #929B90;
+}
+
+/* ==========================
+   日付入力
+========================== */
+
+.dateStudy input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background-color: #F8F7F2;
+    border: 1px solid #E5E5DA;
+    border-radius: 12px;
+
+    color: #59675B;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* 入力欄のフォーカス */
+.dateStudy input:focus,
+.memoStudy textarea:focus {
+    outline: none;
+    border-color: #829581;
+    box-shadow: 0 0 0 3px rgba(130, 149, 129, 0.15);
+}
+
+/* ==========================
+   ラベル選択
+========================== */
+
+.label-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.label-option input {
+    display: none;
+}
+
+/* ラベルの通常状態 */
+.label-option label {
+    display: inline-block;
+    padding: 10px 17px;
+
+    background-color: #F8F7F2;
+    border: 1px solid #E5E5DA;
+    border-radius: 12px;
+
+    color: #59675B;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 選択された状態 */
+.label-option input:checked+label {
+    background-color: #829581;
+    border-color: #829581;
+    color: white;
+}
+
+/* マウスを乗せたとき */
+.label-option label:hover {
+    border-color: #829581;
+}
+
+/* ==========================
+   メモ
+========================== */
+
+.memoStudy {
+    display: flex;
+    flex-direction: column;
+}
+
+.memoStudy textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+
+    background-color: #F8F7F2;
+    border: 1px solid #E5E5DA;
+    border-radius: 12px;
+
+    color: #59675B;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.7;
+
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+/* ==========================
+   モーダル下部のボタン
+========================== */
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* 登録・更新ボタン */
+.modal-submit {
+    padding: 12px 25px;
+
+    background-color: #829581;
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.modal-submit:hover {
+    background-color: #6F866F;
+}
+
+/* キャンセル */
+.cancel-link {
+    padding: 10px 15px;
+    color: #829581;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cancel-link:hover {
+    color: #59675B;
+    text-decoration: underline;
+}
+
+/* ==========================
+   モーダル背景・非表示
+========================== */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00000041;
+    z-index: 10;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==========================
+   予定一覧
+========================== */
+
+.study-list {
+    margin-top: 40px;
+}
+
+.study-list h2 {
+    margin-bottom: 25px;
+}

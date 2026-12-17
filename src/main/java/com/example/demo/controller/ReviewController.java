@@ -37,6 +37,8 @@ public class ReviewController {
 		model.addAttribute("study", study);
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", true);
+
+		menuService.setDate(model);
 		return UrlConst.MENU;
 	}
 
@@ -50,6 +52,7 @@ public class ReviewController {
 		model.addAttribute("editMode", false);
 		model.addAttribute("reviewMode", false);
 		recordService.deleteRcord(recordId);
+		menuService.setDate(model);
 		return "redirect:/menu";
 	}
 }

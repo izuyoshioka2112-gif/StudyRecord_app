@@ -1,0 +1,268 @@
+/* ==========================
+   全体
+========================== */
+
+body {
+    margin: 0;
+    background-color: #F7F6F0;
+    color: #59675B;
+    font-family: sans-serif;
+}
+
+/* ==========================
+   メインメニュー
+========================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 100vh;
+    padding: 30px 20px;
+
+    background-color: #E9EDE5;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    z-index: 5;
+}
+
+.sidebar-title {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #59675B;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-link {
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #59675B;
+    text-decoration: none;
+}
+
+.sidebar-link:hover {
+    background-color: #DCE5D8;
+    color: #59675B;
+}
+
+.sidebar-link.active {
+    background-color: #D5DFD1;
+    color: #59675B;
+    font-weight: bold;
+}
+
+.sidebar-logout {
+    margin-top: auto;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    color: #59675B;
+    cursor: pointer;
+}
+
+/* ==========================
+   メインコンテンツ
+========================== */
+
+.setting-main {
+    margin-left: 230px;
+    padding: 40px 45px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.setting-main>h1 {
+    margin-bottom: 40px;
+    font-size: 32px;
+    color: #59675B;
+}
+
+/* ==========================
+   設定カード
+========================== */
+
+.setting-card {
+    width: 100%;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    box-sizing: border-box;
+    border: 1px solid #EAEAE3;
+}
+
+.setting-card>h2,
+.add-label-section>h2 {
+    margin-bottom: 25px;
+    font-size: 23px;
+    color: #59675B;
+}
+
+/* ==========================
+   ラベル一覧
+========================== */
+
+.label-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* ラベル名 */
+
+.label-name {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #E9EDE5;
+    border-radius: 15px;
+    color: #59675B;
+    font-size: 16px;
+}
+
+/* 削除フォーム */
+
+.deleteLabel {
+    margin: 0;
+}
+
+/* 削除ボタン */
+
+.delete-button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 12px;
+
+    background-color: #F8EAE7;
+    color: #A45F55;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-button:hover {
+    background-color: #EED8D3;
+}
+
+/* ==========================
+   ラベルがない場合
+========================== */
+
+.empty-message {
+    padding: 25px;
+    background-color: #F7F6F0;
+    border-radius: 12px;
+    color: #929B90;
+}
+
+.empty-message p {
+    margin: 0;
+}
+
+/* ==========================
+   区切り線
+========================== */
+
+.setting-divider {
+    height: 1px;
+    margin: 25px 0;
+    background-color: #E5E5DA;
+}
+
+/* ==========================
+   ラベル追加
+========================== */
+
+.add-label-section>h2 {
+    margin-bottom: 20px;
+}
+
+.add-label-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 入力欄 */
+
+.add-label-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
+    border-radius: 12px;
+
+    color: #59675B;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.add-label-form input:focus {
+    outline: none;
+    border-color: #829581;
+    box-shadow: 0 0 0 3px rgba(130, 149, 129, 0.15);
+}
+
+/* 追加ボタン */
+
+.add-label-form button {
+    padding: 13px 25px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: #829581;
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-label-form button:hover {
+    background-color: #6F866F;
+}
+
+/* ==========================
+   ホームに戻る
+========================== */
+
+.home-link {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 22px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5DA;
+    border-radius: 12px;
+
+    color: #59675B;
+    text-decoration: none;
+}
+
+.home-link:hover {
+    background-color: #E9EDE5;
+    color: #59675B;
+}

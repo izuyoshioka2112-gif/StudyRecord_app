@@ -34,6 +34,7 @@ public class SignupController {
 	@PostMapping
 	// modelattributeは入力値を直接返す、渡す特性がある
 	public String signup(Model model, @Validated SignupForm form, BindingResult bdResult) {
+		System.out.print("受け取ったよ");
 		var getname = form.getLoginId();
 		var getpwd = form.getPassword();
 		if (getname == null || getname.isBlank()) {

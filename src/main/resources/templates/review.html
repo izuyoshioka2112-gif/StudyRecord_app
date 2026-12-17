@@ -2,41 +2,79 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <div th:fragment="review">
+
     <form th:action="@{/record/post/review}" method="post">
+
         <div th:if="${study != null}">
-            <!-- 振り返る対象のrecordIdを送る -->
+
+            <!-- 対象の記録ID -->
             <input type="hidden" name="recordId" th:value="${study.id}">
 
-            <h2>振り返り</h2>
-            <!-- 日付は変えない -->
-            <label>日付</label>
-            <input type="hidden" name="studyDate" th:value="${study.date}">
-            <p th:text="${study.date}"></p>
-            <label>勉強ラベル</label>
-            <!-- formで受け取るようにする -->
-            <div th:if="${!#lists.isEmpty(labelMap[study.id])}">
-                <div th:each="label : ${labelMap[study.id]}">
+            <!-- タイトル -->
+            <div class="modal-header">
+                <h2>振り返り</h2>
+            </div>
 
-                    <input type="checkbox" name="labelId" th:value="${label.id}">
-                    <span th:text="${label.labelName}"></span>
+            <!-- 日付 -->
+            <div class="form-field">
+                <label>日付</label>
+
+                <input type="hidden" name="studyDate" th:value="${study.date}">
+
+                <div class="review-date" th:text="${study.date}">
                 </div>
             </div>
 
-            <!-- ラベルがない場合 -->
-            <div th:if="${#lists.isEmpty(labelMap[study.id])}">
-                何もやってない💢
+            <!-- 勉強ラベル -->
+            <div class="form-field labelStudy">
+
+                <label class="field-title">学習内容</label>
+
+                <!-- ラベルがある場合 -->
+                <div class="label-options" th:if="${!#lists.isEmpty(labelMap[study.id])}">
+
+                    <div class="label-option" th:each="label : ${labelMap[study.id]}">
+
+                        <input type="checkbox" name="labelId" th:value="${label.id}"
+                            th:id="'review-label-' + ${label.id}">
+
+                        <label th:for="'review-label-' + ${label.id}" th:text="${label.labelName}">
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- ラベルがない場合 -->
+                <div class="empty-label" th:if="${#lists.isEmpty(labelMap[study.id])}">
+                    登録されている学習ラベルはありません。
+                </div>
+
             </div>
 
-            <div class="memoStudy">
-                <label>メモ</label>
-                <textarea id="story" name="reviewMemo" rows="5" cols="33" placeholder="今日どうだった？"></textarea>
+            <!-- メモ -->
+            <div class="form-field memoStudy">
+
+                <label for="reviewMemo">振り返りメモ</label>
+                <textarea id="reviewMemo" name="reviewMemo" rows="5" placeholder="今日何した？"></textarea>
+
             </div>
 
-            <button type="submit">振り返り完了！</button>
-            <a th:href="@{/menu}">▶︎ 戻る</a>
+            <!-- ボタン -->
+            <div class="modal-actions">
+
+                <button type="submit" class="modal-submit">
+                    振り返りを完了する
+                </button>
+
+                <a th:href="@{/menu}" class="cancel-link">
+                    キャンセル
+                </a>
+
+            </div>
 
         </div>
     </form>
+
 </div>
 
 </html>
