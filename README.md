@@ -5,6 +5,9 @@ Spring Boot
 - 勉強記録アプリ
 - 時間軸で記録するアプリが多い中、1日で何をしたのかに着目して、日数を軸に履歴が追えるようにする
 
+### 使用技術： 
+- Java 17、Spring Boot、Spring Security、Spring Data JPA、Hibernate、Thymeleaf、MySQL、HTML、CSS、JavaScript、Bootstrap、Maven
+
 ## 主な機能
 
 - ユーザー認証
